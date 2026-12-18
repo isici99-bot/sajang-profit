@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#14181F">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-14JPTFJ69X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-14JPTFJ69X');
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181F'/%3E%3Cpath d='M14 48h36' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M19 41l8-10 7 5 11-16' fill='none' stroke='%2356c8f5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>사장님 하루 순수익 계산기 — 설치 없는 배달·매장 마감 계산기</title>
 <meta name="description" content="배달앱 수수료·재료비·고정비까지 반영해 오늘 진짜 남는 돈을 10초 만에 계산하는 무료 오픈 베타 계산기. 설치·회원가입 없이 브라우저에서 바로 쓰고, 입력한 값은 기기에만 저장됩니다.">
@@ -1025,6 +1033,13 @@
   };
   var flashTimer = null;
 
+  /* ---------- analytics ---------- */
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) {}
+  }
+
   /* ---------- loading saved values ---------- */
   function loadSettings() {
     var s = {};
@@ -1439,7 +1454,10 @@
     menuTab.tabIndex = menu ? 0 : -1;
     $('panelClose').hidden = menu;
     $('panelMenu').hidden = !menu;
-    if (remember) SS.set('dp:tab', state.tab);
+    if (remember) {
+      SS.set('dp:tab', state.tab);
+      track('tab_switch', { tab: state.tab });
+    }
   }
 
   /* ---------- input binding ---------- */
@@ -1494,6 +1512,7 @@
       else if (store === 'menu') v = state.menu[field];
       else v = state.settings[field];
       input.value = v ? fmt(v) : '';
+      if (store === 'menu') track('menu_margin_calc', { field: field });
     });
   }
 
@@ -1727,6 +1746,7 @@
       state.pendingDelete = null;
       render();
       showSaveStatus(existed ? dateLabelFromKey(date) + ' 기록을 새 숫자로 바꿨어요.' : dateLabelFromKey(date) + ' 마감 기록을 저장했어요.', true);
+      track('save_daily_close', { updated: existed ? 1 : 0, net: r.net, margin: rec.margin });
       $('saveIcon').hidden = false;
       $('saveBtnLabel').textContent = '저장됨';
       if (flashTimer) clearTimeout(flashTimer);
