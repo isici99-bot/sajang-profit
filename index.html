@@ -526,6 +526,48 @@
     color: var(--quiet);
   }
 
+  /* ---------- PRO 안내 카드 ---------- */
+  .pro-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    border: 1px solid var(--fill);
+  }
+  .pro-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+  .pro-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--key); color: var(--on-key);
+    font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+  }
+  .pro-head strong { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .pro-meta { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .pro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pro-col { background: var(--fill); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .pro-col h3 { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin: 0 0 6px; }
+  .pro-col.is-pro h3 { color: var(--text); }
+  .pro-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pro-col li { font-size: 12px; line-height: 1.45; color: var(--text); }
+  .pro-col li b { font-weight: 700; }
+  .pro-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 48px; border-radius: 13px; padding: 0 12px;
+    background: var(--key); color: var(--on-key);
+    font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center;
+  }
+  .pro-cta:active { transform: scale(.98); }
+  .pro-cta:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .pro-note { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .pro-note b { font-weight: 700; color: var(--text); }
+  @media (max-width: 420px) {
+    .pro-grid { grid-template-columns: 1fr; }
+    .pro-meta { margin-left: 0; }
+  }
+
   /* ---------- Wide screens ---------- */
   @media (min-width: 960px) {
     .app { padding-left: 24px; padding-right: 24px; }
@@ -926,6 +968,38 @@
             <button type="button" class="link-btn" id="goSettings">수수료 설정 바꾸기</button>
           </div>
         </section>
+      </section>
+
+      <section class="pro-card" aria-labelledby="proTitle" id="proCard">
+        <div class="pro-head">
+          <span class="pro-badge">PRO</span>
+          <strong id="proTitle">사장님 하루 순수익 계산기 PRO — 크몽에서 판매 중</strong>
+          <span class="pro-meta">19,000원 · 1회 결제 · 설치 없음</span>
+        </div>
+        <div class="pro-grid">
+          <div class="pro-col">
+            <h3>무료판 (지금 여기)</h3>
+            <ul>
+              <li>오늘 마감 계산</li>
+              <li>이번 달 누적 순수익</li>
+              <li>메뉴 1개 마진</li>
+              <li>수수료 설정 변경</li>
+            </ul>
+          </div>
+          <div class="pro-col is-pro">
+            <h3>PRO</h3>
+            <ul>
+              <li><b>메뉴 무제한 저장·비교</b></li>
+              <li><b>월간 마감 리포트 · 엑셀용 CSV</b></li>
+              <li><b>홀·포장 카드수수료 · 자체배달(배달대행비)</b></li>
+              <li><b>부가세(매출 1/11) · 예상 종합소득세 하루치 적립</b></li>
+              <li><b>JSON 백업·복원</b></li>
+              <li><b>인터넷 없이 쓰는 단일 HTML</b></li>
+            </ul>
+          </div>
+        </div>
+        <a class="pro-cta" href="https://kmong.com/gig/948682" target="_blank" rel="noopener" id="proCta">크몽에서 ‘배달 순수익 계산기 PRO’ 보기 →</a>
+        <p class="pro-note">크몽에서 판매 중이에요. 무료판은 계속 무료로 쓸 수 있어요. 결제 시 크몽 수수료 4.5%가 별도로 붙어요(약 <b>19,855원</b>).</p>
       </section>
     </main>
   </div>
